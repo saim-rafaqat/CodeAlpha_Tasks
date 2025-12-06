@@ -1,0 +1,25 @@
+# Python compilation files (generated automatically)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environments (Local environment folders)
+venv/
+env/
+.env
+
+# Database files (User data - NEVER upload these)
+*.db
+*.sqlite3
+
+# Logs
+*.log
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# IDE settings (Optional, keeps personal settings local)
+.vscode/
+.idea/

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Language Translation Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1>🌐 Translation Tool</h1>
+            </div>
+            <div class="navbar-menu">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#" class="nav-link">About</a>
+                <a href="#" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Header Section -->
+        <section class="header-section">
+            <h2>Professional Language Translation</h2>
+            <p>Translate text between 12+ languages with advanced AI technology</p>
+        </section>
+
+        <!-- Translation Interface -->
+        <section class="translation-section">
+            <div class="translation-container">
+                <!-- Left Panel: Source Language -->
+                <div class="translation-panel">
+                    <div class="panel-header">
+                        <label for="source-lang">Source Language</label>
+                        <select id="source-lang" class="language-select">
+                            <option value="en">English</option>
+                            <option value="es">Spanish</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                            <option value="it">Italian</option>
+                            <option value="pt">Portuguese</option>
+                            <option value="ru">Russian</option>
+                            <option value="ja">Japanese</option>
+                            <option value="zh-cn">Chinese (Simplified)</option>
+                            <option value="ar">Arabic</option>
+                            <option value="hi">Hindi</option>
+                            <option value="ko">Korean</option>
+                        </select>
+                    </div>
+                    <textarea 
+                        id="source-text" 
+                        class="translation-textarea" 
+                        placeholder="Enter text to translate..."
+                        maxlength="5000"
+                    ></textarea>
+                    <div class="char-count">
+                        <span id="char-count">0</span> / 5000
+                    </div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="control-buttons">
+                    <button id="swap-btn" class="btn btn-swap" title="Swap languages">
+                        ⇄ Swap
+                    </button>
+                    <button id="translate-btn" class="btn btn-primary" title="Translate text">
+                        Translate
+                    </button>
+                </div>
+
+                <!-- Right Panel: Target Language -->
+                <div class="translation-panel">
+                    <div class="panel-header">
+                        <label for="target-lang">Target Language</label>
+                        <select id="target-lang" class="language-select">
+                            <option value="es">Spanish</option>
+                            <option value="en">English</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                            <option value="it">Italian</option>
+                            <option value="pt">Portuguese</option>
+                            <option value="ru">Russian</option>
+                            <option value="ja">Japanese</option>
+                            <option value="zh-cn">Chinese (Simplified)</option>
+                            <option value="ar">Arabic</option>
+                            <option value="hi">Hindi</option>
+                            <option value="ko">Korean</option>
+                        </select>
+                    </div>
+                    <textarea 
+                        id="target-text" 
+                        class="translation-textarea" 
+                        placeholder="Translated text will appear here..."
+                        readonly
+                    ></textarea>
+                    <div class="action-buttons">
+                        <button id="copy-btn" class="btn btn-secondary" title="Copy to clipboard">
+                            📋 Copy
+                        </button>
+                        <button id="clear-btn" class="btn btn-secondary" title="Clear all">
+                            🗑️ Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Status Messages -->
+        <section class="status-section">
+            <div id="status-message" class="status-message"></div>
+            <div id="error-message" class="error-message"></div>
+            <div id="loading-spinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Translating...</p>
+            </div>
+        </section>
+
+        <!-- Translation History -->
+        <section class="history-section">
+            <h3>Translation History</h3>
+            <div id="history-container" class="history-container">
+                <p class="empty-message">No translations yet. Start translating to see history.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 CodeAlpha AI Translation Tool. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

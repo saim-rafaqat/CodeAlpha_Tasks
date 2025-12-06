@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Music Generation with AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1>🎵 Music Generator</h1>
+            </div>
+            <div class="navbar-menu">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#" class="nav-link">About</a>
+                <a href="#" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Header Section -->
+        <section class="header-section">
+            <h2>AI-Powered Music Composition</h2>
+            <p>Generate unique musical pieces using advanced artificial intelligence</p>
+        </section>
+
+        <!-- Generator Section -->
+        <section class="generator-section">
+            <div class="generator-container">
+                <!-- Parameters Panel -->
+                <div class="parameters-panel">
+                    <h3>Music Parameters</h3>
+
+                    <!-- Genre Selection -->
+                    <div class="form-group">
+                        <label for="genre">Genre</label>
+                        <select id="genre" class="form-control">
+                            <option value="classical">Classical</option>
+                            <option value="jazz">Jazz</option>
+                            <option value="electronic">Electronic</option>
+                            <option value="ambient">Ambient</option>
+                            <option value="folk">Folk</option>
+                        </select>
+                    </div>
+
+                    <!-- Tempo Selection -->
+                    <div class="form-group">
+                        <label for="tempo">Tempo (BPM)</label>
+                        <div class="slider-container">
+                            <input type="range" id="tempo" class="slider" min="40" max="300" value="120">
+                            <span id="tempo-value" class="slider-value">120</span>
+                        </div>
+                    </div>
+
+                    <!-- Duration Selection -->
+                    <div class="form-group">
+                        <label for="duration">Duration (seconds)</label>
+                        <div class="slider-container">
+                            <input type="range" id="duration" class="slider" min="5" max="300" value="30">
+                            <span id="duration-value" class="slider-value">30</span>
+                        </div>
+                    </div>
+
+                    <!-- Key Selection -->
+                    <div class="form-group">
+                        <label for="key">Key</label>
+                        <select id="key" class="form-control">
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                            <option value="E">E</option>
+                            <option value="F">F</option>
+                            <option value="G">G</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                        </select>
+                    </div>
+
+                    <!-- Scale Selection -->
+                    <div class="form-group">
+                        <label for="scale">Scale</label>
+                        <select id="scale" class="form-control">
+                            <option value="major">Major</option>
+                            <option value="minor">Minor</option>
+                            <option value="pentatonic">Pentatonic</option>
+                            <option value="blues">Blues</option>
+                        </select>
+                    </div>
+
+                    <!-- Complexity Selection -->
+                    <div class="form-group">
+                        <label for="complexity">Complexity</label>
+                        <div class="slider-container">
+                            <input type="range" id="complexity" class="slider" min="1" max="10" value="5">
+                            <span id="complexity-value" class="slider-value">5</span>
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button id="generate-btn" class="btn btn-primary btn-large">
+                        🎼 Generate Music
+                    </button>
+                </div>
+
+                <!-- Preview Panel -->
+                <div class="preview-panel">
+                    <h3>Music Preview</h3>
+                    
+                    <div id="status-message" class="status-message"></div>
+                    <div id="error-message" class="error-message"></div>
+
+                    <div id="loading-spinner" class="loading-spinner" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Generating your music...</p>
+                    </div>
+
+                    <div id="player-container" class="player-container" style="display: none;">
+                        <div class="player-info">
+                            <p id="music-info" class="music-info"></p>
+                            <p style="color: #f59e0b; font-size: 0.9rem; margin-top: 10px; background-color: #fffbeb; padding: 10px; border-radius: 6px; border: 1px solid #fcd34d;">
+                                ⚠️ <strong>Note:</strong> Browsers cannot play MIDI files directly. Please download the file to listen in your preferred media player.
+                            </p>
+                        </div>
+                        
+                        <div class="player-controls">
+                            <button id="download-btn" class="btn btn-primary btn-large">
+                                ⬇️ Download MIDI File
+                            </button>
+                            <button id="regenerate-btn" class="btn btn-secondary">
+                                🔄 Regenerate
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="empty-state" class="empty-state">
+                        <p>🎼 Adjust the parameters and click "Generate Music" to create your composition</p>
+                    </div>
+                </div>
+
+                    <!-- Audio Player -->
+                    <div id="player-container" class="player-container" style="display: none;">
+                        <div class="player-info">
+                            <p id="music-info" class="music-info"></p>
+                        </div>
+                        <audio id="audio-player" class="audio-player" controls>
+                            Your browser does not support the audio element.
+                        </audio>
+                        <div class="player-controls">
+                            <button id="download-btn" class="btn btn-secondary">
+                                ⬇️ Download MIDI
+                            </button>
+                            <button id="regenerate-btn" class="btn btn-secondary">
+                                🔄 Regenerate
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="empty-state" class="empty-state">
+                        <p>👈 Adjust the parameters and click "Generate Music" to create your composition</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Music History -->
+        <section class="history-section">
+            <h3>Generation History</h3>
+            <div id="history-container" class="history-container">
+                <p class="empty-message">No music generated yet.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 CodeAlpha Music Generator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
